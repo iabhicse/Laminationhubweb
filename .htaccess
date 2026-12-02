@@ -1,19 +1,5 @@
-Options -Indexes
-
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-
-    # Protect internal PHP config, database schema, and repository directories
-    RewriteRule ^(config|database|includes)/ - [F,L]
-
-    # Route clean API URLs used by frontend 3D/Drive helpers to api/media.php
-    RewriteRule ^api/upload-glb/?$ api/media.php?action=upload_glb [QSA,L]
-    RewriteRule ^api/upload-image/?$ api/media.php?action=upload_image [QSA,L]
-    RewriteRule ^api/drive-proxy/?$ api/media.php?action=drive_proxy [QSA,L]
-    RewriteRule ^api/drive-meta/?$ api/media.php?action=drive_meta [QSA,L]
-</IfModule>
-
-<FilesMatch "\.(sql|md)$">
+# Protect sensitive backend data and config from direct HTTP access
+<FilesMatch "^(config\.php)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -22,3 +8,5 @@ Options -Indexes
         Deny from all
     </IfModule>
 </FilesMatch>
+
+Options -Indexes
