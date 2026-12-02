@@ -1,0 +1,18 @@
+{
+  "name": "Lamination Hub - Personalized Gifts",
+  "short_name": "Lamination Hub",
+  "description": "Personalized Photo Frames, Customized Mugs, Pillows & Unique Custom Gifts",
+  "start_url": "./index.php",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e44c89",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "192x192 512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
